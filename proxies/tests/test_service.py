@@ -122,6 +122,36 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(store.stats()["proxies"]["new"], 1)
         self.assertGreater(store.get_settings()["test_rate_ceiling"], 0)
 
+    def test_learned_ceiling_recovers_after_clean_time_at_it(self):
+        store.save_settings({"test_rate_max": 16, "test_rate_ceiling": 12, "ceiling_recover_min": 30,
+                             "ceiling_recover_step": 0.1})
+        cfg = store.get_settings()
+        scheduler = service.scheduler
+        limit = {"upper": service.rate_upper(cfg, 12)}
+        scheduler.recover_ceiling(cfg, limit, 6, 60)       # below the ceiling: does not count
+        self.assertEqual(scheduler.clean_at_ceiling_s, 0)
+        scheduler.recover_ceiling(cfg, limit, 12, 20)
+        self.assertEqual(store.get_settings()["test_rate_ceiling"], 12)
+        scheduler.recover_ceiling(cfg, limit, 12, 10)      # 30 clean minutes at it: one step up
+        self.assertEqual(store.get_settings()["test_rate_ceiling"], 14)  # 10% of 12 rounds up to 2
+        self.assertEqual(limit["upper"], 14)
+        self.assertEqual(scheduler.clean_at_ceiling_s, 0)
+        scheduler.recover_ceiling(cfg, limit, 14, 30)      # reaching the max rate clears it
+        self.assertEqual(store.get_settings()["test_rate_ceiling"], 0)
+        self.assertEqual(limit["upper"], 16)
+        scheduler.recover_ceiling(cfg, limit, 16, 60)      # no ceiling: nothing to recover
+        self.assertEqual(store.get_settings()["test_rate_ceiling"], 0)
+
+    def test_network_trouble_restarts_the_clean_count(self):
+        store.add_sources(["https://a.example/list"])
+        source = store.enabled_sources()[0]["id"]
+        store.store_scrape_result(source, {"ok": True, "proxies": [["8.8.8.8", 3128, None]]})
+        store.refresh_source_stats(store.get_settings())
+        service.scheduler.clean_at_ceiling_s = 1500
+        self.core.reply = lambda kind, params: {"real_ip": None, "results": [], "inconclusive": "canary failed"}
+        service.scheduler.test_round(store.get_settings())
+        self.assertEqual(service.scheduler.clean_at_ceiling_s, 0)
+
     def test_public_api_leaves_keys_to_scraperack(self):
         status, body = self.call("GET", "/api/proxies")
         self.assertEqual((status, body), (200, {"count": 0, "total": 0, "offset": 0, "next_offset": None,

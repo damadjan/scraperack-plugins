@@ -142,7 +142,10 @@ come back, so a proxy that has worked before and is still listed is re-tested
 `recheck_dead_max_hours` (24). Because failures stick, a batch is thrown away
 (nothing marked dead) if the microVM's own direct "canary" connections fail while it runs;
 the tester then halves its rate, sets a learned ceiling at 80% of the rate that failed, and
-pauses for `network_backoff_s`.
+pauses for `network_backoff_s`. The ceiling is not forever: after `ceiling_recover_min` (30)
+minutes of testing at it with no network trouble (time below it does not count), it is raised
+by `ceiling_recover_step` (10%, at least 1/s), and cleared once it reaches `test_rate_max`.
+New trouble starts the count again.
 
 **Retention.** Hourly, the plugin forgets what the sources no longer list, so the database
 stays about the size of the current lists:

@@ -130,6 +130,8 @@ DEFAULTS = {
     'test_rate_ceiling': ('0', int, 'Learned limit: 80% of the rate that caused network trouble (0 = none)'),
     'test_parallel': ('2', int, 'Test tasks in flight at once (one microVM each)'),
     'network_backoff_s': ('300', int, 'Pause testing this long after network trouble'),
+    'ceiling_recover_min': ('30', int, 'Minutes of testing at the learned ceiling with no network trouble before it is raised a step (0 = never)'),
+    'ceiling_recover_step': ('0.1', float, 'How much each clean stretch raises the learned ceiling (share of it, at least 1/s); at the max rate it is cleared'),
     'test_timeout_s': ('10', int, 'Per-check timeout'),
     'recheck_alive_min': ('15', int, 'Re-test alive proxies after this many minutes'),
     'recheck_trusted_min': ('5', int, 'Re-test trusted proxies (clean HTTPS) sooner: after this many minutes (0 = like other alive proxies)'),

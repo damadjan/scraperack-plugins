@@ -15,6 +15,7 @@ import base64
 import http.client
 import io
 import json
+import math
 import os
 import shutil
 import socket
@@ -257,6 +258,7 @@ class Scheduler:
         self.last_test_end = 0.0
         self.last_housekeeping = 0.0
         self.test_pause_until = 0.0
+        self.clean_at_ceiling_s = 0.0   # testing time at the learned ceiling with no network trouble
         self.commands = set()
         self.rate = float(store.get_value("status_test_rate", 0) or 0)
 
@@ -343,6 +345,26 @@ class Scheduler:
 
     # -- test
 
+    def recover_ceiling(self, cfg, limit, rate_used, minutes):
+        """A learned ceiling is raised a step after `ceiling_recover_min` minutes of testing at it
+        with no network trouble, so one glitch does not cap the tester for good. Only time spent
+        at the ceiling counts: running below it says nothing about whether the ceiling is safe."""
+        ceiling = store.get_settings()["test_rate_ceiling"]
+        if not ceiling or not cfg["ceiling_recover_min"] or rate_used < limit["upper"] * 0.99:
+            return
+        self.clean_at_ceiling_s += minutes * 60
+        if self.clean_at_ceiling_s < cfg["ceiling_recover_min"] * 60:
+            return
+        self.clean_at_ceiling_s = 0.0
+        raised = ceiling + max(1, math.ceil(ceiling * cfg["ceiling_recover_step"]))
+        if raised >= cfg["test_rate_max"]:
+            raised, note = 0, f"cleared (back to the max rate of {cfg['test_rate_max']}/s)"
+        else:
+            note = f"raised to {raised}/s"
+        store.set_value("test_rate_ceiling", raised)
+        limit["upper"] = rate_upper(cfg, raised)
+        store.log("info", f"No network trouble for {cfg['ceiling_recover_min']} min at the {ceiling}/s ceiling: {note}.")
+
     def test_round(self, cfg):
         picked, alive_due = store.pick_for_test(cfg)
         if not picked:
@@ -360,9 +382,8 @@ class Scheduler:
                           f"{dead_due} dead re-tests)")
         abort = threading.Event()
         guard = threading.Lock()
-        ceiling = cfg["test_rate_ceiling"] or cfg["test_rate_max"]
-        upper = max(cfg["test_rate_min"], min(cfg["test_rate_max"], ceiling))
-        self.rate = min(max(self.rate or cfg["test_rate_min"], cfg["test_rate_min"]), upper)
+        limit = {"upper": rate_upper(cfg, cfg["test_rate_ceiling"])}
+        self.rate = min(max(self.rate or cfg["test_rate_min"], cfg["test_rate_min"]), limit["upper"])
         queue = list(reversed(items))
         parallel = max(1, cfg["test_parallel"])
 
@@ -386,6 +407,7 @@ class Scheduler:
                     first = not abort.is_set()
                     abort.set()
                 if first:
+                    self.clean_at_ceiling_s = 0.0
                     new_ceiling = max(cfg["test_rate_min"], int(rate_used * 0.8))
                     self.rate = max(cfg["test_rate_min"], rate_used / 2)
                     self.test_pause_until = time.monotonic() + cfg["network_backoff_s"]
@@ -398,7 +420,8 @@ class Scheduler:
                 # Ramp up ~8%/min whatever the batch size or number of parallel tasks.
                 minutes = (time.monotonic() - batch_started) / 60 / parallel
                 with guard:
-                    self.rate = min(upper, self.rate * (1 + RATE_RAMP_PER_MIN * minutes))
+                    self.rate = min(limit["upper"], self.rate * (1 + RATE_RAMP_PER_MIN * minutes))
+                    self.recover_ceiling(cfg, limit, rate_used, minutes)
             alive, dead = store.store_test_results(response["results"], self.geo.country)
             with guard:
                 totals["real_ip"] = totals["real_ip"] or response.get("real_ip")
@@ -517,6 +540,11 @@ class Scheduler:
 
 
 # --- Capacity ----------------------------------------------------------------------
+
+def rate_upper(cfg, ceiling):
+    """The fastest the tester may go: the max rate, or the learned ceiling when one is set."""
+    return max(cfg["test_rate_min"], min(cfg["test_rate_max"], ceiling or cfg["test_rate_max"]))
+
 
 UNTESTED_BACKLOG = 100  # more untested proxies than this waiting: testing is what holds trusted proxies back
 
