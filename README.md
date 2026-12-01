@@ -10,6 +10,7 @@ GUI, its own API, and an SDK.
 | [`queue`](queue/) | Queues that feed jobs to runner plugins (Python today) as long as each has room: concurrency, start rate, retries; jobs keep only their status | through `scraperack-python` |
 | [`workspaces`](workspaces/) | Long-lived XFCE desktops in the browser, with a persistent volume, suspend and resume, and moves to a node with room | none |
 | [`proxies`](proxies/) | Free public proxies scraped from your sources, tested in microVMs, and served through an API with keys | none |
+| [`ai-detector`](ai-detector/) | Scores whether text was written by AI with an open classifier on CPU, the model loaded in the snapshot | none |
 
 ## Quick start
 
@@ -42,6 +43,7 @@ with Python("http://controller:7070") as py:
 - [Queue plugin](docs/queue-plugin.md)
 - [Workspaces plugin](docs/workspaces-plugin.md)
 - [Proxies plugin](docs/proxies-plugin.md)
+- [AI detector plugin](docs/ai-detector-plugin.md)
 
 ## License
 

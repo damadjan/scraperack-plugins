@@ -1,0 +1,266 @@
+<!doctype html>
+<!-- AI detector: the plugin's own page. Check a text, see how to call the API, change the
+     pool's settings. Plain HTML, CSS and JavaScript; talks to the plugin API next to it. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI detector</title>
+<style>
+  :root {
+    --bg: #09090d; --bg-2: #101017; --card: #14141c; --card-2: #1b1b25; --line: #262633;
+    --line-2: #343445; --text: #ececf2; --muted: #9a9aab; --faint: #6b6b7d;
+    --accent: #d946ef; --accent-2: #a855f7; --accent-soft: rgba(217, 70, 239, .14);
+    --ok: #34d399; --warn: #fbbf24; --bad: #f87171;
+    --radius: 14px; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .55; }
+  [hidden] { display: none !important; }
+  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
+         min-height: 60px; padding: 0 28px; background: rgba(9, 9, 13, .82); flex-wrap: wrap;
+         backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+                background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+                font-weight: 800; font-size: 13px; }
+  .nav { display: flex; gap: 4px; margin-left: 18px; }
+  .nav a { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px;
+           color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav a:hover, .nav a.on { color: var(--text); background: var(--card-2); }
+  .nav a.on { box-shadow: inset 0 0 0 1px var(--line-2); }
+  .spacer { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 999px;
+          font-size: 12px; font-weight: 600; border: 1px solid var(--line-2); background: var(--card-2); }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+  .pill.ok .dot { background: var(--ok); }
+  .pill.wait .dot { background: var(--warn); }
+  .pill.bad .dot { background: var(--bad); }
+  .page { max-width: 1100px; margin: 0 auto; padding: 30px 28px 60px; }
+  .hero h1 { margin: 0; font-size: 26px; }
+  .hero p { margin: 6px 0 22px; color: var(--muted); max-width: 760px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+           padding: 18px; margin-bottom: 18px; }
+  .panel h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .07em;
+              color: var(--muted); font-weight: 650; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 10px;
+         border: 1px solid var(--line-2); background: var(--card-2); font-weight: 600; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; color: #fff; }
+  textarea, input, select { background: var(--bg-2); color: var(--text); border: 1px solid var(--line-2);
+         border-radius: 9px; padding: 8px 10px; font: inherit; width: 100%; }
+  textarea { min-height: 260px; resize: vertical; line-height: 1.55; }
+  textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  .muted { color: var(--muted); }
+  .error { color: var(--bad); }
+  .result { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: center; }
+  @media (max-width: 720px) { .result { grid-template-columns: 1fr; } .page { padding: 20px 14px; } }
+  .score { text-align: center; }
+  .score b { display: block; font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .score span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .verdict { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .verdict.ai { color: var(--bad); } .verdict.human { color: var(--ok); } .verdict.unclear { color: var(--warn); }
+  .bar { position: relative; height: 10px; border-radius: 6px; margin: 10px 0 4px;
+         background: linear-gradient(90deg, var(--ok), var(--warn) 55%, var(--bad)); }
+  .bar i { position: absolute; top: -4px; width: 4px; height: 18px; border-radius: 2px; background: #fff;
+           box-shadow: 0 0 0 2px var(--bg); }
+  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+  td, th { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; }
+  td.num { font-variant-numeric: tabular-nums; }
+  pre { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px;
+        overflow: auto; font: 12.5px/1.55 var(--mono); margin: 0; }
+  .settings { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted); }
+  label.field small { color: var(--faint); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="brand-mark">AI</span> AI detector</div>
+  <nav class="nav">
+    <a href="#check" data-tab="check" class="on">Check</a>
+    <a href="#api" data-tab="api">API</a>
+    <a href="#settings" data-tab="settings">Settings</a>
+  </nav>
+  <div class="spacer"></div>
+  <span id="state" class="pill"><span class="dot"></span><span>Loading</span></span>
+</header>
+
+<main class="page">
+  <section id="tab-check">
+    <div class="hero">
+      <h1>Was this written by AI?</h1>
+      <p>An open classifier (Desklib, DeBERTa-v3-large) scores the text on CPU. Treat the
+        score as evidence, not proof: newer frontier models are caught far less often, and
+        texts under 75 words are not scored.</p>
+    </div>
+    <div class="panel">
+      <textarea id="text" placeholder="Paste at least 75 words of English text"></textarea>
+      <div class="row">
+        <button id="run" class="btn primary">Check text</button>
+        <span id="words" class="muted">0 words</span>
+        <span id="message" class="muted"></span>
+      </div>
+    </div>
+    <div id="result" class="panel" hidden>
+      <div class="result">
+        <div class="score"><b id="score">–</b><span>AI score</span></div>
+        <div>
+          <div id="verdict" class="verdict"></div>
+          <div class="bar"><i id="marker"></i></div>
+          <div class="muted" id="detail"></div>
+          <table>
+            <thead><tr><th>Model</th><th>P(AI)</th><th>Logit</th><th>Windows</th><th>Tokens</th></tr></thead>
+            <tbody id="models"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-api" hidden>
+    <div class="panel">
+      <h2>Check a text</h2>
+      <p class="muted">Needs a Scraperack API key with the <b>ai-detector</b> scope (or <b>*</b>), made under
+        <b>API keys</b> in Scraperack. Each request checks one text of up to 100,000 characters; send
+        several requests at once to check in parallel (up to the pool's VM limit, the rest queue).</p>
+      <pre id="curl"></pre>
+    </div>
+    <div class="panel">
+      <h2>Answer</h2>
+      <pre>{
+  "verdict": "ai",            // ai (0.8+) | human (under 0.5) | unclear | too_short (under 75 words)
+  "score": 97,                // P(AI) x 100
+  "probability": 0.9681,
+  "words": 412,
+  "models": {
+    "desklib": {"probability": 0.9681, "logit": 3.41, "windows": 1, "tokens": 498}
+  },
+  "elapsed_ms": 9400,         // inside the microVM
+  "total_ms": 9450            // including the task round trip
+}</pre>
+    </div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <div class="panel">
+      <h2>Pool</h2>
+      <div class="settings">
+        <label class="field">Image
+          <select id="image"></select>
+          <small>Built from ai-detector/images/ai-detector</small></label>
+        <label class="field">vCPUs per VM <input id="cpus" type="number" min="1" max="32">
+          <small>Each check uses all of them; more is faster</small></label>
+        <label class="field">Memory per VM (MiB) <input id="memory_mib" type="number" min="1024" step="256">
+          <small>The model needs about 1.5 GB</small></label>
+        <label class="field">Warm VMs <input id="warm_instances" type="number" min="0">
+          <small>Kept idle and ready</small></label>
+        <label class="field">Max VMs <input id="max_instances" type="number" min="1">
+          <small>Checks running at once; more queue</small></label>
+      </div>
+      <div class="row">
+        <button id="save" class="btn primary">Save</button>
+        <span id="saved" class="muted"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const api = (path, options = {}) => fetch("api/" + path, {
+  ...options, headers: {"Content-Type": "application/json"},
+}).then(async response => {
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || response.statusText);
+  return body;
+});
+const $ = id => document.getElementById(id);
+const FIELDS = ["cpus", "memory_mib", "warm_instances", "max_instances"];
+
+function tab(name) {
+  for (const link of document.querySelectorAll(".nav a")) link.classList.toggle("on", link.dataset.tab === name);
+  for (const section of ["check", "api", "settings"]) $("tab-" + section).hidden = section !== name;
+}
+window.addEventListener("hashchange", () => tab(location.hash.slice(1) || "check"));
+tab(location.hash.slice(1) || "check");
+
+const countWords = () => { const n = $("text").value.trim().split(/\s+/).filter(Boolean).length;
+  $("words").textContent = `${n} word${n === 1 ? "" : "s"}`; };
+$("text").addEventListener("input", countWords);
+
+const VERDICTS = {ai: "Likely written by AI", human: "Likely written by a person",
+                  unclear: "Unclear: could be either", too_short: "Too short to judge (under 75 words)"};
+
+$("run").onclick = async () => {
+  const text = $("text").value;
+  $("run").disabled = true; $("message").className = "muted"; $("message").textContent = "Checking…";
+  try {
+    const r = await api("check", {method: "POST", body: JSON.stringify({text})});
+    $("message").textContent = "";
+    $("result").hidden = false;
+    $("score").textContent = r.score ?? "–";
+    $("verdict").textContent = VERDICTS[r.verdict] || r.verdict;
+    $("verdict").className = "verdict " + r.verdict;
+    $("marker").style.left = r.score == null ? "-10px" : `calc(${r.score}% - 2px)`;
+    $("detail").textContent = `${r.words} words · ${r.elapsed_ms} ms in the VM · ${r.total_ms} ms in total`;
+    $("models").innerHTML = Object.entries(r.models).map(([name, m]) =>
+      `<tr><td>${name}</td><td class="num">${(m.probability * 100).toFixed(1)}%</td><td class="num">${m.logit}</td>` +
+      `<td class="num">${m.windows}</td><td class="num">${m.tokens}</td></tr>`).join("");
+  } catch (error) {
+    $("message").className = "error"; $("message").textContent = error.message;
+  } finally {
+    $("run").disabled = false;
+  }
+};
+
+async function refresh() {
+  try {
+    const s = await api("status");
+    let cls = "ok", label = `Ready · ${s.vms.busy} busy, ${s.vms.idle} idle`;
+    if (!s.settings.image) { cls = "bad"; label = "Pick an image in Settings"; }
+    else if (!s.image) { cls = "bad"; label = "Image not found"; }
+    else if (!s.ready) { cls = "wait"; label = "Preparing the snapshot"; }
+    $("state").className = "pill " + cls;
+    $("state").lastElementChild.textContent = label;
+  } catch (error) {
+    $("state").className = "pill bad"; $("state").lastElementChild.textContent = error.message;
+  }
+}
+
+async function loadSettings() {
+  const [cfg, images] = await Promise.all([api("settings"), api("images")]);
+  $("image").innerHTML = (cfg.image ? "" : `<option value="">Pick an image</option>`) +
+    images.map(i => `<option value="${i.id}">${i.name}${i.ready ? "" : " (not ready)"}</option>`).join("");
+  $("image").value = cfg.image || "";
+  for (const field of FIELDS) $(field).value = cfg[field];
+}
+
+$("save").onclick = async () => {
+  const body = {image: $("image").value || null};
+  for (const field of FIELDS) body[field] = Number($(field).value);
+  $("saved").className = "muted"; $("saved").textContent = "Saving…";
+  try {
+    await api("settings", {method: "PUT", body: JSON.stringify(body)});
+    $("saved").textContent = "Saved. A changed size or image takes a new snapshot.";
+    refresh();
+  } catch (error) {
+    $("saved").className = "error"; $("saved").textContent = error.message;
+  }
+};
+
+const base = location.origin.replace(/:\d+$/, ":7070");
+$("curl").textContent = `curl -s ${base}/plugins/ai-detector/api/check \\
+  -H "Authorization: Bearer $SCRAPERACK_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"text": "Paste the text here…"}'`;
+
+loadSettings().catch(error => { $("saved").className = "error"; $("saved").textContent = error.message; });
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

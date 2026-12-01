@@ -9,6 +9,7 @@
 | [Queue plugin](queue-plugin.md) | Queues fed to runner plugins: settings, retries, the API, the runner contract |
 | [Workspaces plugin](workspaces-plugin.md) | Long-lived desktops: setup, how volumes, suspend and moves work, the API |
 | [Proxies plugin](proxies-plugin.md) | Proxy sources, testing, the proxy API and keys, SQLite storage |
+| [AI detector plugin](ai-detector-plugin.md) | The model, scoring, the check API, the image |
 
 The core itself (installation, pools, tasks, API) is documented in
 [scraperack/docs](https://github.com/damadjan/scraperack/tree/main/docs).
