@@ -1,0 +1,6 @@
+name = "ai-detector"
+version = "0.1.0"
+description = "Scores whether text was written by AI with an open DeBERTa classifier as ONNX on CPU, loaded in a microVM snapshot."
+run = ["python3", "service.py"]
+gui = true
+guest = "guest"
