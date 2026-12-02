@@ -129,7 +129,7 @@ adding to it. Countries come from the free DB-IP Lite database, downloaded month
 
 **Rate limiting.** A home internet link only tolerates a few new connections per second, so
 the tester starts at `test_rate_min` connections/s across the cluster and ramps up about 8% a
-minute to `test_rate_max`. Scraping and testing never run at the same time.
+minute to `test_rate_max`. Scraping and testing run independently, each on its own schedule.
 
 **Homepage.** The proxies funnel on Home (no microVM stages) names one bottleneck by a fixed rule: with more than
 100 untested proxies waiting, it is the test rate; otherwise too few new proxies are found

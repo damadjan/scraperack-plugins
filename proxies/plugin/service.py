@@ -6,8 +6,8 @@ support and anonymity in microVMs, and serves the working ones through an API.
 - Two pools, `proxies-scraper` and `proxies-tester`, run this plugin's executor (guest folder)
   with curl-cffi / aiohttp from a package disk the plugin builds from the chosen image.
 - Everything is kept in one SQLite file in the plugin's data directory.
-- The scheduler scrapes every source on an interval and tests proxies in rounds, never both at
-  once (together they open too many connections for a home internet link).
+- The scheduler scrapes every source on an interval and tests proxies in rounds; the two run
+  independently, each on its own schedule.
 
 Standard library only: the plugin installs without downloading anything.
 """
@@ -244,7 +244,7 @@ def chunks(items, size):
 # --- Scheduler ---------------------------------------------------------------------
 
 class Scheduler:
-    """Scrapes on an interval and tests continuously, one at a time, on the plugin's pools."""
+    """Scrapes on an interval and tests continuously, independently, on the plugin's pools."""
 
     def __init__(self, geo):
         self.geo = geo
@@ -498,25 +498,21 @@ class Scheduler:
             time.sleep(30)
             return
 
-        # Scraping and testing never overlap: together they open too many connections for a
-        # home internet link. A due scrape waits for the current test round, and no new test
-        # round starts while a scrape is due or running.
+        # Scraping and testing run independently, each on its own schedule.
         mono = time.monotonic()
         scraping = bool(self.scrape_thread and self.scrape_thread.is_alive())
         testing = bool(self.test_thread and self.test_thread.is_alive())
-        scrape_now = "scrape" in self.commands
-        scrape_due = scrape_now or (cfg["scraping_enabled"] and (
+        scrape_due = "scrape" in self.commands or (cfg["scraping_enabled"] and (
             not self.last_scrape_start or mono - self.last_scrape_start >= cfg["scrape_interval_min"] * 60))
-        if not scraping and scrape_due and not testing:
+        if not scraping and scrape_due:
             self.take("scrape")
             self.last_scrape_start = mono
             self.scrape_thread = self.start(self.scrape_round, cfg)
-            scraping = True
 
         if self.test_thread and not testing:
             self.test_thread = None
             self.last_test_end = mono
-        if not testing and not scraping and not scrape_due:
+        if not testing:
             due = (cfg["testing_enabled"] and mono - self.last_test_end >= cfg["test_round_pause_s"]
                    and mono >= self.test_pause_until)
             if due or self.take("test"):
