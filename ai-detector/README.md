@@ -9,7 +9,7 @@ tar -czf ai-detector-plugin.tar.gz -C plugin .
 ```
 
 Install the archive from **Plugins → Install plugin**, build and import the
-[`ai-detector`](images/ai-detector) image on the **Images** page, click **Open AI detector**
-on the plugin's entry, and pick the image on **Settings**.
+[`ai-detector`](images/ai-detector) image on the **Images** page, open **AI detector** in the
+menu, and pick the image on **Settings**.
 
 See [docs/ai-detector-plugin.md](../docs/ai-detector-plugin.md).

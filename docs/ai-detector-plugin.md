@@ -15,7 +15,7 @@ microVMs. The pool's snapshot holds the model already loaded, so a check lands i
    with at least 6 GB of RAM, push it to a registry, and import it on Scraperack's
    **Images** page. The build downloads the model, exports it to ONNX, and checks the export
    against PyTorch (see [The image](#the-image)).
-3. On the plugin's entry in Scraperack, click **Open AI detector**. On **Settings**, pick
+3. Open **AI detector** in the Scraperack menu. On **Settings**, pick
    the image and save. The first snapshot takes a few minutes; then the page shows **Ready**.
 4. To call it from code, create a Scraperack API key with the `ai-detector` scope (or `*`)
    under **API keys**.
