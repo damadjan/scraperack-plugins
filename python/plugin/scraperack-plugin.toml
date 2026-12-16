@@ -3,4 +3,5 @@ version = "0.5.7"
 description = "Warm Python environments: packages built once, modules imported before the snapshot, functions called from the scraperack-python SDK and kept as executions with their output; runs for the queue plugin."
 run = ["python3", "service.py"]
 gui = true
+icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7.5V5.75a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3V9.5a1.5 1.5 0 0 1-1.5 1.5H9.5a3 3 0 0 0-3 3v1.5h-.75a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h6.75M9.75 5.25h.01"/><path transform="rotate(180 12 12)" d="M6.5 7.5V5.75a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3V9.5a1.5 1.5 0 0 1-1.5 1.5H9.5a3 3 0 0 0-3 3v1.5h-.75a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3h6.75M9.75 5.25h.01"/></svg>'
 guest = "guest"

@@ -17,8 +17,18 @@ description = "Headless browser fleet"
 install = ["pip", "install", "--target", "vendor", "-r", "requirements.txt"]  # optional
 run = ["python3", "service.py"]  # started in the plugin folder, restarted if it exits
 gui = true                       # serve /gui/ to get a page in the Scraperack sidebar
+icon = '<svg viewBox="0 0 24 24" ...>...</svg>'  # optional menu icon for the page
 guest = "guest"                  # optional folder, becomes a read-only disk for microVMs
 ```
+
+`icon` is one `<svg>` element of at most 4096 bytes. Draw it like the core menu icons: a
+24x24 view box, no fill, `stroke="currentColor"`, `stroke-width="1.75"`, round caps and joins,
+and no colors of its own, so the menu can color it. Without `icon` the menu shows a generic
+plugin icon.
+
+`/gui/` fills the page beside the menu: use the full width, 12px padding and 12px gaps
+between blocks, with no `max-width` or centered column. Links stay in the same frame; do not
+open the plugin's page in a new tab.
 
 ## Process contract
 
