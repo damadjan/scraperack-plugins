@@ -234,7 +234,7 @@ async function refresh() {
 async function loadSettings() {
   const [cfg, images] = await Promise.all([api("settings"), api("images")]);
   $("image").innerHTML = (cfg.image ? "" : `<option value="">Pick an image</option>`) +
-    images.map(i => `<option value="${i.id}">${i.name}${i.ready ? "" : " (not ready)"}</option>`).join("");
+    images.map(i => `<option value="${i.id}">${i.name}</option>`).join("");
   $("image").value = cfg.image || "";
   for (const field of FIELDS) $(field).value = cfg[field];
 }

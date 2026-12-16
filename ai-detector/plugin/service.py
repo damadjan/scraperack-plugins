@@ -154,7 +154,7 @@ def status():
     vms = [vm for vm in core("GET", "/v1/vms") if vm.get("pool") == POOL]
     image = None
     if cfg["image"]:
-        image = next(({"id": i["id"], "name": i["name"], "ready": i.get("ready")}
+        image = next(({"id": i["id"], "name": i["name"], "compatible": i["compatible"]}
                       for i in core("GET", "/v1/images") if i["id"] == cfg["image"]), None)
     return {"settings": cfg, "image": image, "ready": bool(pool and pool.get("ready")),
             "vms": {"busy": sum(1 for vm in vms if vm.get("task")),
@@ -229,8 +229,8 @@ def route(method, path, body):
         if method == "PUT":
             return 200, save_settings(body)
     if parts == ["images"] and method == "GET":
-        return 200, [{"id": i["id"], "name": i["name"], "ready": i.get("ready")}
-                     for i in core("GET", "/v1/images")]
+        return 200, [{"id": i["id"], "name": i["name"]}
+                     for i in core("GET", "/v1/images") if i["compatible"]]
     raise ApiError(404, "not found")
 
 

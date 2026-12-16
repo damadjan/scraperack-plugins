@@ -712,7 +712,7 @@ def admin_route(method, parts, body, query):
         if method == "PUT":
             return 200, {"saved": store.save_settings(body)}
     if parts == ["images"] and method == "GET":
-        return 200, [{"id": i["id"], "name": i["name"], "ready": i.get("ready")} for i in core("GET", "/v1/images")]
+        return 200, [{"id": i["id"], "name": i["name"]} for i in core("GET", "/v1/images") if i["compatible"]]
     return None
 
 
