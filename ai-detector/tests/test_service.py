@@ -13,7 +13,7 @@ class FakeCore:
 
     def __init__(self):
         self.pools, self.tasks, self.calls = {}, {}, []
-        self.images = [{"id": "img-1", "name": "ai-detector-0.1.0", "ready": True}]
+        self.images = [{"id": "img-1", "name": "ai-detector-0.1.0", "compatible": True}]
         self.vms = []
         self.reply = {"status": "succeeded",
                       "value": {"encoding": "json", "data": {"verdict": "ai", "score": 91}},

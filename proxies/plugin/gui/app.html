@@ -576,7 +576,7 @@ function markDirty() {
 }
 async function loadSettings() {
   const [list, imageList] = await Promise.all([api("GET", "settings"), api("GET", "images")]);
-  images = imageList.filter(i => i.ready);
+  images = imageList;
   meta = Object.fromEntries(list.map(item => [item.key, item]));
   saved = Object.fromEntries(list.map(item => [item.key, item.value]));
   if (!images.some(i => i.name === saved.image || i.id === saved.image)) images.unshift({name: saved.image});
