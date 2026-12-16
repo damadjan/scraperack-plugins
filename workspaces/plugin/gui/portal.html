@@ -13,7 +13,7 @@
     --line-2: #343445; --text: #ececf2; --muted: #9a9aab; --faint: #6b6b7d;
     --accent: #d946ef; --accent-2: #a855f7; --accent-soft: rgba(217, 70, 239, .14);
     --ok: #34d399; --warn: #fbbf24; --info: #60a5fa; --bad: #f87171;
-    --radius: 14px; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --radius: 5px; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
   }
   * { box-sizing: border-box; }
   html, body { height: 100%; }
@@ -31,20 +31,20 @@
          backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: .2px;
            font-size: 15px; text-decoration: none; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+  .brand-mark { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center;
                 background: linear-gradient(135deg, var(--accent), var(--accent-2));
                 box-shadow: 0 4px 16px rgba(217, 70, 239, .35); }
   .spacer { flex: 1; }
   .clock { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
   .nav { display: flex; gap: 4px; margin-left: 18px; }
-  .nav a { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 9px;
+  .nav a { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 3px;
            color: var(--muted); text-decoration: none; font-weight: 600; }
   .nav a:hover { color: var(--text); background: var(--card-2); }
   .nav a.on { color: var(--text); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line-2); }
 
   /* --- Buttons ------------------------------------------------------------------------ */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-         height: 36px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line-2);
+         height: 36px; padding: 0 16px; border-radius: 3px; border: 1px solid var(--line-2);
          background: var(--card-2); font-weight: 600; white-space: nowrap;
          transition: background .15s, border-color .15s, transform .05s; }
   .btn:hover:not(:disabled) { background: #232330; border-color: #46465a; }
@@ -57,7 +57,7 @@
   .btn.ghost:hover:not(:disabled) { color: var(--text); background: var(--card-2); }
   .btn.danger { color: #fecaca; border-color: #5b2330; background: #241319; }
   .btn.danger:hover:not(:disabled) { background: #33161f; border-color: #7f2a3c; }
-  .btn.small { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+  .btn.small { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 3px; }
   .btn.icon { width: 36px; padding: 0; }
   .btn svg { width: 16px; height: 16px; flex: none; }
 
@@ -96,7 +96,7 @@
   .empty h2 { color: var(--text); margin: 14px 0 6px; font-size: 18px; }
 
   .badge { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px;
-           border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(9, 9, 13, .72);
+           border-radius: 3px; font-size: 12px; font-weight: 600; background: rgba(9, 9, 13, .72);
            border: 1px solid rgba(255, 255, 255, .12); backdrop-filter: blur(6px); color: #ddd; }
   .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
   .badge.running .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
@@ -104,23 +104,23 @@
   .badge.busy .dot { background: var(--warn); animation: pulse 1.2s infinite; }
   .badge.failed .dot { background: var(--bad); }
   .specs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .spec { padding: 2px 8px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--line);
+  .spec { padding: 2px 8px; border-radius: 3px; background: var(--card-2); border: 1px solid var(--line);
           color: var(--muted); font-size: 12px; }
   @keyframes pulse { 50% { opacity: .35; } }
 
   .menu-wrap { position: relative; }
   .menu { position: absolute; right: 0; bottom: 40px; min-width: 170px; padding: 6px; z-index: 4;
-          background: var(--card-2); border: 1px solid var(--line-2); border-radius: 12px;
+          background: var(--card-2); border: 1px solid var(--line-2); border-radius: 3px;
           box-shadow: var(--shadow); }
   .menu button { display: flex; width: 100%; align-items: center; gap: 10px; padding: 8px 10px;
-                 border: 0; background: none; border-radius: 8px; text-align: left; }
+                 border: 0; background: none; border-radius: 3px; text-align: left; }
   .menu button:hover:not(:disabled) { background: #2a2a38; }
   .menu button.danger { color: #fca5a5; }
   .menu svg { width: 15px; height: 15px; color: var(--muted); }
 
   /* --- Dialog ------------------------------------------------------------------------- */
   dialog { width: min(720px, 94vw); padding: 0; color: var(--text); background: var(--bg-2);
-           border: 1px solid var(--line-2); border-radius: 18px; box-shadow: var(--shadow); }
+           border: 1px solid var(--line-2); border-radius: 5px; box-shadow: var(--shadow); }
   dialog::backdrop { background: rgba(3, 3, 6, .66); backdrop-filter: blur(3px); }
   .dlg-head { padding: 22px 24px 4px; }
   .dlg-head h2 { margin: 0; font-size: 19px; }
@@ -130,12 +130,12 @@
   .catalog { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
              margin-bottom: 18px; }
   .tile { position: relative; display: flex; gap: 12px; align-items: center; padding: 12px;
-          border-radius: 12px; border: 1px solid var(--line-2); background: var(--card); cursor: pointer; }
+          border-radius: 5px; border: 1px solid var(--line-2); background: var(--card); cursor: pointer; }
   .tile:hover { border-color: #4b4b60; }
   .tile input { position: absolute; opacity: 0; }
   .tile:has(input:checked) { border-color: var(--accent); background: var(--accent-soft);
                              box-shadow: 0 0 0 1px var(--accent) inset; }
-  .tile .logo { width: 42px; height: 42px; flex: none; border-radius: 10px; display: grid;
+  .tile .logo { width: 42px; height: 42px; flex: none; border-radius: 5px; display: grid;
                 place-items: center; background: var(--thumb); }
   .tile .logo svg { width: 24px; height: 24px; color: #fff; }
   .tile b { display: block; font-size: 14px; }
@@ -143,10 +143,10 @@
   .fields { display: grid; gap: 14px; grid-template-columns: 2fr 1fr 1.4fr; }
   label.field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--muted);
                 font-weight: 600; }
-  input.input { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-2);
+  input.input { height: 38px; padding: 0 12px; border-radius: 3px; border: 1px solid var(--line-2);
                 background: var(--card); color: var(--text); font: inherit; min-width: 0; }
   input.input:focus, select.input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-  select.input { height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line-2);
+  select.input { height: 38px; padding: 0 10px; border-radius: 3px; border: 1px solid var(--line-2);
                  background: var(--card); color: var(--text); font: inherit; min-width: 0; }
   .fields.two { grid-template-columns: 1fr 1fr; }
   .fields.three { grid-template-columns: 1fr 1fr 1fr; }
@@ -171,15 +171,15 @@
              animation: spin .9s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   .steps { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
-  .steps i { width: 34px; height: 4px; border-radius: 4px; background: #2a2a38; }
+  .steps i { width: 34px; height: 4px; border-radius: 3px; background: #2a2a38; }
   .steps i.on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
   .elapsed { margin-top: 12px; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
-  .big-icon { width: 64px; height: 64px; margin: 0 auto; border-radius: 18px; display: grid;
+  .big-icon { width: 64px; height: 64px; margin: 0 auto; border-radius: 5px; display: grid;
               place-items: center; background: var(--card-2); border: 1px solid var(--line-2); }
   .big-icon svg { width: 30px; height: 30px; color: var(--muted); }
 
   .toast { position: fixed; left: 50%; bottom: 26px; z-index: 30; transform: translateX(-50%);
-           padding: 10px 16px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line-2);
+           padding: 10px 16px; border-radius: 3px; background: var(--card-2); border: 1px solid var(--line-2);
            box-shadow: var(--shadow); font-size: 13px; }
   .toast.error { border-color: #7f2a3c; color: #fecaca; }
 </style>

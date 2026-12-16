@@ -11,26 +11,26 @@
   body { margin: 0; padding: 12px; background: var(--base); color: var(--text);
          font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   h2 { font-size: 16px; font-weight: 600; margin: 0; }
-  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 10px; margin-bottom: 8px; }
   .muted { color: var(--muted); font-size: 13px; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
   label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
   input, select, textarea { background: var(--surface-2); color: var(--text); border: 1px solid #3b3b3b;
-         border-radius: 5px; padding: 7px 8px; font: inherit; min-width: 0; }
+         border-radius: 3px; padding: 7px 8px; font: inherit; min-width: 0; }
   input[type=number] { width: 110px; }
   textarea { width: 100%; min-height: 64px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .wide { flex: 1 1 220px; }
   .check { flex-direction: row; align-items: center; gap: 6px; color: var(--text); font-size: 13px; padding-bottom: 8px; }
-  button { background: var(--accent); color: #fff; border: 0; border-radius: 5px; padding: 8px 14px;
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 3px; padding: 8px 14px;
            font: inherit; font-weight: 600; cursor: pointer; }
   button.secondary { background: transparent; color: var(--text); border: 1px solid #4b4b4b; }
   button:disabled { opacity: .5; cursor: progress; }
-  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #292929; white-space: nowrap; }
   th { background: #191919; color: #aaa; font-weight: 500; font-size: 13px; }
   tbody tr { cursor: pointer; }
   tbody tr:hover { background: #242424; }
-  .pill { border: 1px solid #4b4b4b; border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+  .pill { border: 1px solid #4b4b4b; border-radius: 3px; padding: 2px 9px; font-size: 12px; }
   .ready { color: #6ee7b7; border-color: #166534; background: #052e1b; }
   .syncing { color: #fcd34d; border-color: #854d0e; background: #422006; }
   .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
@@ -47,7 +47,7 @@
   .failed, .timed_out { color: #fca5a5; border-color: #991b1b; background: #2a0a0a; }
   .queued { color: #fcd34d; border-color: #854d0e; background: #422006; }
   .assigned, .running { color: #f0abfc; border-color: #86198f; background: #3b0a45; }
-  dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 5px;
            width: min(1100px, 96vw); max-height: 92vh; padding: 14px; }
   dialog.editor { width: min(980px, 96vw); padding: 0; }
   .editor-head { display: flex; align-items: center; gap: 8px; padding: 16px 20px 0; }
@@ -80,9 +80,9 @@
   }
   dialog::backdrop { background: rgba(0, 0, 0, .6); }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 10px 0; }
-  .cell { background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  .cell { background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px; padding: 8px; }
   .cell .muted { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
-  pre { background: #0c0c0c; border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin: 4px 0 10px;
+  pre { background: #0c0c0c; border: 1px solid var(--line); border-radius: 5px; padding: 8px; margin: 4px 0 10px;
         max-height: 320px; overflow: auto; white-space: pre-wrap; word-break: break-word;
         font: 12px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
   pre.error { color: #fca5a5; }
