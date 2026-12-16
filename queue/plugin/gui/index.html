@@ -14,24 +14,24 @@
   .muted { color: var(--muted); font-size: 13px; }
   label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
   input, select { background: var(--surface-2); color: var(--text); border: 1px solid #3b3b3b;
-         border-radius: 5px; padding: 7px 8px; font: inherit; min-width: 0; width: 100%; }
+         border-radius: 3px; padding: 7px 8px; font: inherit; min-width: 0; width: 100%; }
   .check { flex-direction: row; align-items: center; gap: 6px; color: var(--text); font-size: 13px; }
   .check input { width: auto; accent-color: var(--accent); }
-  button { background: var(--accent); color: #fff; border: 0; border-radius: 5px; padding: 8px 14px;
+  button { background: var(--accent); color: #fff; border: 0; border-radius: 3px; padding: 8px 14px;
            font: inherit; font-weight: 600; cursor: pointer; }
   button.secondary { background: transparent; color: var(--text); border: 1px solid #4b4b4b; }
   button.small { padding: 3px 9px; font-size: 12px; font-weight: 500; }
   button.danger { color: #fca5a5; border-color: #7f1d1d; }
   button:disabled { opacity: .5; cursor: progress; }
   table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line);
-          border-radius: 8px; overflow: hidden; }
+          border-radius: 5px; overflow: hidden; }
   th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #292929; white-space: nowrap; }
   th { background: #191919; color: #aaa; font-weight: 500; font-size: 13px; }
   tbody tr.click { cursor: pointer; }
   tbody tr.click:hover, tbody tr.selected { background: #242424; }
   td.reason { white-space: normal; max-width: 420px; word-break: break-word; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .pill { border: 1px solid #4b4b4b; border-radius: 999px; padding: 2px 9px; font-size: 12px; }
+  .pill { border: 1px solid #4b4b4b; border-radius: 3px; padding: 2px 9px; font-size: 12px; }
   .done { color: #6ee7b7; border-color: #166534; background: #052e1b; }
   .failed { color: #fca5a5; border-color: #991b1b; background: #2a0a0a; }
   .queued, .paused { color: #fcd34d; border-color: #854d0e; background: #422006; }
@@ -43,7 +43,7 @@
   .head { display: flex; align-items: center; gap: 8px; margin: 12px 0 8px; }
   .head .space { flex: 1; }
   .actions { display: flex; gap: 6px; }
-  dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 10px;
+  dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 5px;
            width: min(760px, 96vw); max-height: 92vh; padding: 18px 20px; }
   dialog::backdrop { background: rgba(0, 0, 0, .6); }
   .fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }

@@ -27,7 +27,8 @@ and no colors of its own, so the menu can color it. Without `icon` the menu show
 plugin icon.
 
 `/gui/` fills the page beside the menu: use the full width, 12px padding and 12px gaps
-between blocks, with no `max-width` or centered column. Links stay in the same frame; do not
+between blocks, with no `max-width` or centered column. Corners are 3px on controls, menu links,
+chips, pills and toasts, and 5px on cards, panels, tables and dialogs. Links stay in the same frame; do not
 open the plugin's page in a new tab.
 
 ## Process contract
