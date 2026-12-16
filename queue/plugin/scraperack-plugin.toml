@@ -3,3 +3,4 @@ version = "0.1.4"
 description = "Queues of jobs fed to runner plugins (Python today) as long as each queue has room: concurrency, start rate, retries. Jobs keep only their status; data in SQLite on the controller."
 run = ["python3", "service.py"]
 gui = true
+icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="4" rx="1"/><rect x="3.5" y="10" width="17" height="4" rx="1"/><rect x="3.5" y="16.5" width="11" height="4" rx="1"/></svg>'

@@ -3,4 +3,5 @@ version = "0.3.12"
 description = "Free public proxies collected from your sources, tested for protocol, speed, HTTPS support and anonymity in microVMs, and served through the Scraperack API. Data in SQLite on the controller."
 run = ["python3", "service.py"]
 gui = true
+icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="2.25"/><circle cx="18.5" cy="5.5" r="2.25"/><circle cx="18.5" cy="18.5" r="2.25"/><path d="m7.5 11 9-4.5M7.5 13l9 4.5"/></svg>'
 guest = "guest"
