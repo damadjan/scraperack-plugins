@@ -27,7 +27,7 @@
   .spacer { flex: 1; }
 
   .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
-         min-height: 60px; padding: 0 28px; background: rgba(9, 9, 13, .82); flex-wrap: wrap;
+         min-height: 60px; padding: 0 12px; background: rgba(9, 9, 13, .82); flex-wrap: wrap;
          backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px;
            text-decoration: none; color: inherit; }
@@ -54,17 +54,17 @@
   .btn.danger:hover:not(:disabled) { background: #33161f; border-color: #7f2a3c; }
   .btn.small { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
 
-  .page { max-width: 1400px; margin: 0 auto; padding: 30px 28px 60px; }
-  .hero { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 22px; flex-wrap: wrap; }
+  .page { padding: 12px; }
+  .hero { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
   .hero h1 { margin: 0; font-size: 26px; letter-spacing: -.3px; }
-  .hero p { margin: 6px 0 0; color: var(--muted); max-width: 760px; }
+  .hero p { margin: 6px 0 0; color: var(--muted); }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-           padding: 18px; margin-bottom: 18px; }
+           padding: 18px; margin-bottom: 12px; }
   .panel h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .07em;
               color: var(--muted); font-weight: 650; display: flex; align-items: center; gap: 10px; }
-  .metrics { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 18px; }
+  .metrics { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin-bottom: 12px; }
   .metric { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
   .metric .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
   .metric .value { font-size: 28px; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
@@ -73,8 +73,8 @@
   .breakdown div { background: var(--card-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
   .breakdown span { display: block; color: var(--muted); font-size: 12px; }
   .breakdown b { font-size: 18px; font-variant-numeric: tabular-nums; }
-  .two { display: grid; gap: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
-  @media (max-width: 960px) { .two { grid-template-columns: 1fr; } .page { padding: 20px 14px 40px; } .top { padding: 8px 14px; } }
+  .two { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  @media (max-width: 960px) { .two { grid-template-columns: 1fr; } }
   .run { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .run:last-of-type { border-bottom: 0; }
   .run .what { width: 70px; font-weight: 650; padding-top: 2px; }

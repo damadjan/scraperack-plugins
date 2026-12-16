@@ -21,7 +21,7 @@
   button:disabled { cursor: default; opacity: .55; }
   [hidden] { display: none !important; }
   .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
-         min-height: 60px; padding: 0 28px; background: rgba(9, 9, 13, .82); flex-wrap: wrap;
+         min-height: 60px; padding: 0 12px; background: rgba(9, 9, 13, .82); flex-wrap: wrap;
          backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
   .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
@@ -39,11 +39,11 @@
   .pill.ok .dot { background: var(--ok); }
   .pill.wait .dot { background: var(--warn); }
   .pill.bad .dot { background: var(--bad); }
-  .page { max-width: 1100px; margin: 0 auto; padding: 30px 28px 60px; }
+  .page { padding: 12px; }
   .hero h1 { margin: 0; font-size: 26px; }
-  .hero p { margin: 6px 0 22px; color: var(--muted); max-width: 760px; }
+  .hero p { margin: 6px 0 12px; color: var(--muted); }
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-           padding: 18px; margin-bottom: 18px; }
+           padding: 18px; margin-bottom: 12px; }
   .panel h2 { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: .07em;
               color: var(--muted); font-weight: 650; }
   .btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: 10px;
@@ -56,8 +56,8 @@
   .row { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
   .muted { color: var(--muted); }
   .error { color: var(--bad); }
-  .result { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: center; }
-  @media (max-width: 720px) { .result { grid-template-columns: 1fr; } .page { padding: 20px 14px; } }
+  .result { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: center; }
+  @media (max-width: 720px) { .result { grid-template-columns: 1fr; } }
   .score { text-align: center; }
   .score b { display: block; font-size: 54px; line-height: 1; font-variant-numeric: tabular-nums; }
   .score span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
