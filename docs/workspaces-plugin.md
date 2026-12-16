@@ -14,7 +14,7 @@ for its files.
 
 2. Build [`workspaces/images/xfce-desktop`](../workspaces/images/xfce-desktop), push it to a
    registry, and import it on Scraperack's **Images** page.
-3. On the plugin's entry in Scraperack, click **Open Workspaces**. Everything else happens on
+3. Open **Workspaces** in the Scraperack menu. Everything else happens on
    the plugin's own page:
 
    ```

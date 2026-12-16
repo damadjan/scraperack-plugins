@@ -11,7 +11,7 @@ programs through an API.
    tar -czf proxies-plugin.tar.gz -C proxies/plugin .
    ```
 
-2. On the plugin's entry in Scraperack, click **Open Proxies**. Everything else happens on the
+2. Open **Proxies** in the Scraperack menu. Everything else happens on the
    plugin's own page:
 
    ```

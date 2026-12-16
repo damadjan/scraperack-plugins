@@ -9,8 +9,8 @@ its HTTP API.
 tar -czf proxies-plugin.tar.gz -C plugin .
 ```
 
-Install the archive from **Plugins → Install plugin**, click **Open Proxies** on the plugin's
-entry, add proxy lists on **Sources**, and create a Scraperack API key for the Proxies plugin under **API keys**.
+Install the archive from **Plugins → Install plugin**, open **Proxies** in the menu,
+add proxy lists on **Sources**, and create a Scraperack API key for the Proxies plugin under **API keys**.
 
 Needs an image with `/usr/bin/python3` and its `venv` module (`python-generic-v2` by default).
 
