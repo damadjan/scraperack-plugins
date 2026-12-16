@@ -27,7 +27,7 @@
 
   /* --- Top bar --------------------------------------------------------------------- */
   .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
-         height: 60px; padding: 0 28px; background: rgba(9, 9, 13, .82);
+         height: 60px; padding: 0 12px; background: rgba(9, 9, 13, .82);
          backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: .2px;
            font-size: 15px; text-decoration: none; }
@@ -62,11 +62,11 @@
   .btn svg { width: 16px; height: 16px; flex: none; }
 
   /* --- Dashboard ---------------------------------------------------------------------- */
-  .page { max-width: 1240px; margin: 0 auto; padding: 34px 28px 60px; }
-  .hero { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+  .page { padding: 12px; }
+  .hero { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
   .hero h1 { margin: 0; font-size: 28px; letter-spacing: -.3px; }
   .hero p { margin: 6px 0 0; color: var(--muted); }
-  .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
   .card { position: relative; display: flex; flex-direction: column; border-radius: var(--radius);
           background: var(--card); border: 1px solid var(--line); overflow: hidden;
           transition: border-color .15s, transform .15s, box-shadow .15s; }
@@ -154,8 +154,7 @@
   .hint { color: var(--faint); font-size: 12.5px; margin-top: 12px; }
   .note { min-height: 20px; color: var(--muted); font-size: 13px; }
   .note.error { color: var(--bad); }
-  @media (max-width: 640px) { .fields, .fields.two, .fields.three { grid-template-columns: 1fr; }
-    .top, .page { padding-left: 16px; padding-right: 16px; } .nav { margin-left: 4px; } .clock { display: none; } }
+  @media (max-width: 640px) { .fields, .fields.two, .fields.three { grid-template-columns: 1fr; } .nav { margin-left: 4px; } .clock { display: none; } }
 
   /* --- Session -------------------------------------------------------------------------- */
   #session { position: fixed; inset: 0; z-index: 10; background: #0b0b10; }
