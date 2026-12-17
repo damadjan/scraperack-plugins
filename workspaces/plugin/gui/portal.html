@@ -7,11 +7,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workspaces</title>
+<link rel="stylesheet" href="/brand.css">
 <style>
   :root {
+    --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     --bg: #09090d; --bg-2: #101017; --card: #14141c; --card-2: #1b1b25; --line: #262633;
     --line-2: #343445; --text: #ececf2; --muted: #9a9aab; --faint: #6b6b7d;
-    --accent: #d946ef; --accent-2: #a855f7; --accent-soft: rgba(217, 70, 239, .14);
     --ok: #34d399; --warn: #fbbf24; --info: #60a5fa; --bad: #f87171;
     --radius: 5px; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
   }
@@ -32,8 +33,7 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: .2px;
            font-size: 15px; text-decoration: none; }
   .brand-mark { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center;
-                background: linear-gradient(135deg, var(--accent), var(--accent-2));
-                box-shadow: 0 4px 16px rgba(217, 70, 239, .35); }
+                background: var(--accent); }
   .spacer { flex: 1; }
   .clock { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; }
   .nav { display: flex; gap: 4px; margin-left: 18px; }
@@ -49,10 +49,10 @@
          transition: background .15s, border-color .15s, transform .05s; }
   .btn:hover:not(:disabled) { background: #232330; border-color: #46465a; }
   .btn:active:not(:disabled) { transform: translateY(1px); }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0;
-                 color: #fff; box-shadow: 0 6px 18px rgba(217, 70, 239, .28); }
+  .btn.primary { background: var(--accent); border: 0;
+                 color: #fff; }
   .btn.primary:hover:not(:disabled) { filter: brightness(1.08); background:
-                 linear-gradient(135deg, var(--accent), var(--accent-2)); }
+                 var(--accent); }
   .btn.ghost { background: transparent; border-color: transparent; color: var(--muted); }
   .btn.ghost:hover:not(:disabled) { color: var(--text); background: var(--card-2); }
   .btn.danger { color: #fecaca; border-color: #5b2330; background: #241319; }
@@ -160,7 +160,7 @@
   #session { position: fixed; inset: 0; z-index: 10; background: #0b0b10; }
   #session { position: fixed; inset: 0; z-index: 10; background: #0b0b10; }
   .stage { position: absolute; inset: 0; display: grid; place-items: center;
-           background: radial-gradient(80% 60% at 50% 40%, #1b1328 0%, #0b0b10 70%); }
+           background: radial-gradient(80% 60% at 50% 40%, #16161c 0%, #0b0b10 70%); }
   .stage-box { text-align: center; max-width: 440px; padding: 24px; }
   .stage-box h2 { margin: 22px 0 6px; font-size: 21px; }
   .stage-box p { margin: 0; color: var(--muted); }
@@ -172,7 +172,7 @@
   @keyframes spin { to { transform: rotate(360deg); } }
   .steps { display: flex; gap: 8px; justify-content: center; margin-top: 20px; }
   .steps i { width: 34px; height: 4px; border-radius: 3px; background: #2a2a38; }
-  .steps i.on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  .steps i.on { background: var(--accent); }
   .elapsed { margin-top: 12px; color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; }
   .big-icon { width: 64px; height: 64px; margin: 0 auto; border-radius: 5px; display: grid;
               place-items: center; background: var(--card-2); border: 1px solid var(--line-2); }
