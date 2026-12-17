@@ -12,8 +12,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Workspace</title>
 <style>
-  :root { --line: #343445; --card: #14141c; --card-2: #1b1b25; --text: #ececf2; --muted: #9a9aab;
-          --faint: #6b6b7d; --accent: #d946ef; --accent-2: #a855f7; }
+  :root { --accent: #059669; --accent-dark: #047857; --accent-light: #34d399; --line: #343445; --card: #14141c; --card-2: #1b1b25; --text: #ececf2; --muted: #9a9aab;
+          --faint: #6b6b7d; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0b10; color: var(--text);
                font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
@@ -21,7 +21,7 @@
   [hidden] { display: none !important; }
   #screen { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #0b0b10; }
   .stage { position: fixed; inset: 0; z-index: 2; display: grid; place-items: center; text-align: center;
-           background: radial-gradient(80% 60% at 50% 40%, #1b1328 0%, #0b0b10 70%); }
+           background: radial-gradient(80% 60% at 50% 40%, #16161c 0%, #0b0b10 70%); }
   .stage h2 { margin: 20px 0 6px; font-size: 20px; }
   .stage p { margin: 0; color: var(--muted); }
   .stage .actions { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
@@ -33,7 +33,7 @@
          padding: 0 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2);
          font-size: 13px; font-weight: 600; white-space: nowrap; flex: 1; }
   .btn:hover { background: #232330; border-color: #46465a; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0; color: #fff; flex: none; padding: 0 18px; height: 36px; }
+  .btn.primary { background: var(--accent); border: 0; color: #fff; flex: none; padding: 0 18px; height: 36px; }
   .btn.danger { color: #fecaca; border-color: #5b2330; background: #241319; }
   .btn svg { width: 15px; height: 15px; flex: none; }
   .handle { position: fixed; top: 50%; left: 0; z-index: 3; transform: translateY(-50%); width: 22px;
@@ -47,7 +47,7 @@
   .panel.open { transform: none; }
   .head { display: flex; align-items: center; gap: 10px; padding: 16px 12px 14px 18px; border-bottom: 1px solid #262633; }
   .mark { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex: none;
-          background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+          background: var(--accent); }
   .mark svg { width: 17px; height: 17px; color: #fff; }
   .name { font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sub { color: var(--muted); font-size: 12px; }

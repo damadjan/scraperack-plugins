@@ -6,11 +6,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proxies</title>
+<link rel="stylesheet" href="/brand.css">
 <style>
   :root {
+    --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
     --bg: #09090d; --bg-2: #101017; --card: #14141c; --card-2: #1b1b25; --line: #262633;
     --line-2: #343445; --text: #ececf2; --muted: #9a9aab; --faint: #6b6b7d;
-    --accent: #d946ef; --accent-2: #a855f7; --accent-soft: rgba(217, 70, 239, .14);
     --ok: #34d399; --warn: #fbbf24; --info: #60a5fa; --bad: #f87171;
     --radius: 5px; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -32,8 +33,7 @@
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px;
            text-decoration: none; color: inherit; }
   .brand-mark { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center;
-                background: linear-gradient(135deg, var(--accent), var(--accent-2));
-                box-shadow: 0 4px 16px rgba(217, 70, 239, .35); }
+                background: var(--accent); }
   .brand-mark svg { width: 17px; height: 17px; color: #fff; }
   .nav { display: flex; gap: 4px; margin-left: 18px; flex-wrap: wrap; }
   .nav a { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 3px;
@@ -46,10 +46,10 @@
          height: 36px; padding: 0 16px; border-radius: 3px; border: 1px solid var(--line-2);
          background: var(--card-2); font-weight: 600; white-space: nowrap; text-decoration: none; }
   .btn:hover:not(:disabled) { background: #232330; border-color: #46465a; }
-  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 0;
-                 color: #fff; box-shadow: 0 6px 18px rgba(217, 70, 239, .28); }
+  .btn.primary { background: var(--accent); border: 0;
+                 color: #fff; }
   .btn.primary:hover:not(:disabled) { filter: brightness(1.08);
-                 background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+                 background: var(--accent); }
   .btn.danger { color: #fecaca; border-color: #5b2330; background: #241319; }
   .btn.danger:hover:not(:disabled) { background: #33161f; border-color: #7f2a3c; }
   .btn.small { height: 30px; padding: 0 12px; font-size: 13px; border-radius: 3px; }

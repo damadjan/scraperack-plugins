@@ -31,6 +31,17 @@ between blocks, with no `max-width` or centered column. Corners are 3px on contr
 chips, pills and toasts, and 5px on cards, panels, tables and dialogs. Links stay in the same frame; do not
 open the plugin's page in a new tab.
 
+Colors come from the core too. Link the brand colors in the page's `<head>` and never set an
+accent of your own:
+
+```html
+<link rel="stylesheet" href="/brand.css">
+```
+
+It defines `--accent` (buttons, active tabs, focus, progress), `--accent-dark` and
+`--accent-light` (accent text and links on the dark background). Flat colors only: no accent
+gradients or glows. See [Brand](https://github.com/damadjan/scraperack/blob/main/docs/brand/README.md).
+
 ## Process contract
 
 The controller starts `run` in the plugin folder with:
