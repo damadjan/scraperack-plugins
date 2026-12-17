@@ -1,5 +1,10 @@
 # AI detector plugin
 
+> **Experimental, parked.** Not maintained and not installed on the live cluster. On CPU the
+> detector is too slow (6-18 s per check on the cluster's Xeons) and open detectors fall
+> behind new models quickly. New detector models appear weekly, so it may come back with a
+> better one.
+
 Scores whether a text was written by AI with an open classifier on CPU in Scraperack
 microVMs. The pool's snapshot holds the model already loaded, so a check lands in a ready VM.
 
