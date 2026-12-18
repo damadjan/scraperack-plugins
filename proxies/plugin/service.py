@@ -248,7 +248,6 @@ class Scheduler:
 
     def __init__(self, geo):
         self.geo = geo
-        self.lock = threading.Lock()
         self.signature = None
         self.checked, self.checked_at = None, 0.0
         self.ready = False
@@ -259,24 +258,12 @@ class Scheduler:
         self.last_housekeeping = 0.0
         self.test_pause_until = 0.0
         self.clean_at_ceiling_s = 0.0   # testing time at the learned ceiling with no network trouble
-        self.commands = set()
         self.rate = float(store.get_value("status_test_rate", 0) or 0)
-
-    def command(self, name):
-        with self.lock:
-            self.commands.add(name)
-
-    def take(self, name):
-        with self.lock:
-            present = name in self.commands
-            self.commands.discard(name)
-            return present
 
     def state(self):
         alive = lambda thread: bool(thread and thread.is_alive())
         return {"ready": self.ready, "setup_error": self.setup_error, "scraping": alive(self.scrape_thread),
-                "testing": alive(self.test_thread), "rate": round(self.rate, 1),
-                "pending_commands": sorted(self.commands)}
+                "testing": alive(self.test_thread), "rate": round(self.rate, 1)}
 
     def ensure_pools(self, cfg):
         """Build the package disk and create or update both pools; rechecked every few minutes."""
@@ -502,10 +489,9 @@ class Scheduler:
         mono = time.monotonic()
         scraping = bool(self.scrape_thread and self.scrape_thread.is_alive())
         testing = bool(self.test_thread and self.test_thread.is_alive())
-        scrape_due = "scrape" in self.commands or (cfg["scraping_enabled"] and (
-            not self.last_scrape_start or mono - self.last_scrape_start >= cfg["scrape_interval_min"] * 60))
+        scrape_due = cfg["scraping_enabled"] and (
+            not self.last_scrape_start or mono - self.last_scrape_start >= cfg["scrape_interval_min"] * 60)
         if not scraping and scrape_due:
-            self.take("scrape")
             self.last_scrape_start = mono
             self.scrape_thread = self.start(self.scrape_round, cfg)
 
@@ -515,7 +501,7 @@ class Scheduler:
         if not testing:
             due = (cfg["testing_enabled"] and mono - self.last_test_end >= cfg["test_round_pause_s"]
                    and mono >= self.test_pause_until)
-            if due or self.take("test"):
+            if due:
                 self.test_thread = self.start(self.test_round, cfg)
 
         if not self.last_housekeeping or mono - self.last_housekeeping > 3600:
@@ -677,12 +663,6 @@ def admin_route(method, parts, body, query):
         return 200, {"stats": store.stats(), "runs": store.last_runs(), "events": store.recent_events(),
                      "scheduler": scheduler.state() if scheduler else {},
                      "rate": {"max": cfg["test_rate_max"], "ceiling": cfg["test_rate_ceiling"]}}
-    if parts == ["run"] and method == "POST":
-        kind = body.get("kind")
-        if kind not in ("scrape", "test"):
-            raise ApiError(400, "kind must be scrape or test")
-        scheduler.command(kind)
-        return 202, {"queued": kind}
     if parts == ["sources"]:
         if method == "GET":
             return 200, store.list_sources(first(query, "search", ""))
