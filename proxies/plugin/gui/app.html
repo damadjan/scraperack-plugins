@@ -1,6 +1,5 @@
 <!doctype html>
-<!-- Proxies: the plugin's own page. Dashboard, sources, working proxies, API usage and
-     settings. Plain HTML, CSS and JavaScript; talks to the plugin API next to it. -->
+<!-- Proxies: the plugin's own page. Dashboard, sources, working proxies and settings. Plain HTML, CSS and JavaScript; talks to the plugin API next to it. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -27,20 +26,14 @@
   .muted { color: var(--muted); }
   .spacer { flex: 1; }
 
-  .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
-         min-height: 60px; padding: 0 12px; background: rgba(9, 9, 13, .82); flex-wrap: wrap;
-         backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px;
-           text-decoration: none; color: inherit; }
-  .brand-mark { width: 30px; height: 30px; border-radius: 5px; display: grid; place-items: center;
-                background: var(--accent); }
-  .brand-mark svg { width: 17px; height: 17px; color: #fff; }
-  .nav { display: flex; gap: 4px; margin-left: 18px; flex-wrap: wrap; }
+  .top { padding: 12px 12px 0; border-bottom: 1px solid var(--line); }
+  .top h1 { margin: 0; font-size: 22px; letter-spacing: -.2px; }
+  .top p { margin: 4px 0 12px; color: var(--muted); }
+  .nav { display: flex; gap: 4px; flex-wrap: wrap; padding-bottom: 12px; }
   .nav a { height: 34px; padding: 0 14px; display: inline-flex; align-items: center; border-radius: 3px;
            color: var(--muted); text-decoration: none; font-weight: 600; }
   .nav a:hover { color: var(--text); background: var(--card-2); }
   .nav a.on { color: var(--text); background: var(--card-2); box-shadow: inset 0 0 0 1px var(--line-2); }
-  .health { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
          height: 36px; padding: 0 16px; border-radius: 3px; border: 1px solid var(--line-2);
@@ -56,9 +49,8 @@
 
   .page { padding: 12px; }
   .hero { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
-  .hero h1 { margin: 0; font-size: 26px; letter-spacing: -.3px; }
+  .hero h2 { margin: 0; font-size: 17px; }
   .hero p { margin: 6px 0 0; color: var(--muted); }
-  .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
   .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
            padding: 18px; margin-bottom: 12px; }
@@ -141,9 +133,6 @@
   .cluster { display: grid; grid-template-columns: 1fr 110px 110px; gap: 8px 12px; align-items: center; }
   .cluster .head { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
 
-  pre.code { background: var(--bg-2); border: 1px solid var(--line); border-radius: 5px; padding: 12px 14px;
-             overflow: auto; font: 12.5px/1.55 var(--mono); margin: 8px 0 0; white-space: pre-wrap; word-break: break-all; }
-
   dialog { width: min(560px, 94vw); padding: 0; color: var(--text); background: var(--bg-2);
            border: 1px solid var(--line-2); border-radius: 5px; box-shadow: var(--shadow); }
   dialog::backdrop { background: rgba(3, 3, 6, .66); backdrop-filter: blur(3px); }
@@ -159,31 +148,17 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute">
-  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
-</svg>
-
 <header class="top">
-  <a class="brand" href="#"><span class="brand-mark"><svg><use href="#i-globe"/></svg></span>Proxies</a>
+  <h1>Proxies</h1>
+  <p>Free public proxies from your sources, tested in Scraperack microVMs.</p>
   <nav class="nav">
     <a href="#" data-view="dashboard">Dashboard</a><a href="#/sources" data-view="sources">Sources</a>
-    <a href="#/proxies" data-view="proxies">Proxies</a><a href="#/api" data-view="api">API</a>
-    <a href="#/settings" data-view="settings">Settings</a>
+    <a href="#/proxies" data-view="proxies">Proxies</a><a href="#/settings" data-view="settings">Settings</a>
   </nav>
-  <span class="spacer"></span>
-  <span class="health" id="health"></span>
 </header>
 
 <!-- Dashboard -->
 <main class="page" id="view-dashboard">
-  <div class="hero">
-    <div><h1>Dashboard</h1><p>Free public proxies from your sources, tested for protocol, speed, HTTPS support and anonymity in Scraperack microVMs.</p></div>
-    <span class="spacer"></span>
-    <div class="actions">
-      <button class="btn" data-run="test">Test now</button>
-      <button class="btn primary" data-run="scrape">Scrape now</button>
-    </div>
-  </div>
   <div class="metrics">
     <div class="metric alive"><div class="label">Alive</div><div class="value" id="m-alive">—</div></div>
     <div class="metric"><div class="label">Untested</div><div class="value" id="m-new">—</div></div>
@@ -210,7 +185,7 @@
 <!-- Sources -->
 <main class="page" id="view-sources" hidden>
   <div class="hero">
-    <div><h1>Sources</h1><p>Pages and lists that publish proxies. Each one is fetched on every scrape; its share of the test budget follows its yield, the share of its tested proxies that worked.</p></div>
+    <div><h2>Sources</h2><p>Pages and lists that publish proxies. Each one is fetched on every scrape; its share of the test budget follows its yield, the share of its tested proxies that worked.</p></div>
   </div>
   <div class="panel">
     <h2>Add sources</h2>
@@ -235,7 +210,7 @@
 <!-- Proxies -->
 <main class="page" id="view-proxies" hidden>
   <div class="hero">
-    <div><h1>Proxies</h1><p>Working proxies, fastest first. Programs read the same list from the API with a key.</p></div>
+    <div><h2>Proxies</h2><p>Working proxies, fastest first.</p></div>
   </div>
   <div class="toolbar">
     <div class="field" style="display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)">Protocol
@@ -255,22 +230,10 @@
   <div class="table-wrap"><table id="proxies-table"></table></div>
 </main>
 
-<!-- API -->
-<main class="page" id="view-api" hidden>
-  <div class="hero">
-    <div><h1>API</h1><p>Programs read proxies from the Scraperack API with a key. Create one in Scraperack under
-      <b>API keys</b> and give it access to the Proxies plugin.</p></div>
-  </div>
-  <div class="panel">
-    <h2>Use the API</h2>
-    <pre class="code" id="usage"></pre>
-  </div>
-</main>
-
 <!-- Settings -->
 <main class="page" id="view-settings" hidden>
   <div class="hero">
-    <div><h1>Settings</h1><p>Applied within a few seconds. Changing the image or the machine sizes updates the two pools.</p></div>
+    <div><h2>Settings</h2><p>Applied within a few seconds. Changing the image or the machine sizes updates the two pools.</p></div>
     <span class="spacer"></span>
     <span class="count" id="dirty"></span>
     <button class="btn" id="reload-settings">Reload</button>
@@ -300,7 +263,6 @@ const zoneReady = fetch("/v1/settings/timezone").then(r => r.json())
   .then(setting => { timeZone = setting.timezone; }).catch(() => {});
 const local = ts => ts ? new Date(parseTs(ts)).toLocaleString(undefined, {timeZone}) : "";
 const pill = (state, text) => `<span class="pill ${escape(state)}"><span class="dot"></span>${escape(text ?? state)}</span>`;
-const API_BASE = new URL(location.pathname.replace(/\/gui\/app\/?$/, "/api/"), location.origin).href;
 
 async function api(method, path, body) {
   const response = await fetch(`api/${path}`, {method, headers: {"Content-Type": "application/json"},
@@ -399,12 +361,7 @@ async function loadDashboard() {
   $("rate").textContent = `Tester rate: ${sch.rate || "–"} new connections/s (max ${data.rate.max}, learned ceiling ${data.rate.ceiling || "none"})`;
   $("log").innerHTML = data.events.map(e => `<div><span class="ts" title="${escape(local(e.ts))}">${escape(ago(e.ts))}</span>
     <span class="${escape(e.level)}">${escape(e.level)}</span><span>${escape(e.message)}</span></div>`).join("");
-  $("health").innerHTML = sch.setup_error ? `${pill("error", "pools")} <span title="${escape(sch.setup_error)}">${escape(sch.setup_error.slice(0, 80))}</span>`
-    : sch.ready ? pill("ok", "pools ready") : pill("running", "setting up pools");
 }
-document.querySelectorAll("[data-run]").forEach(button => button.onclick = () =>
-  act(() => api("POST", "run", {kind: button.dataset.run}),
-      `${button.dataset.run === "scrape" ? "Scrape" : "Test round"} requested; it starts within a few seconds`));
 
 // --- Sources -------------------------------------------------------------------------
 let sources = [];
@@ -509,23 +466,6 @@ document.querySelectorAll("[data-export]").forEach(button => button.onclick = ()
   URL.revokeObjectURL(link.href);
 }));
 
-// --- API ----------------------------------------------------------------------------
-const PUBLIC_BASE = "http://<controller>:7070/plugins/proxies/api/";
-async function loadApi() {
-  $("usage").textContent = `curl -H "Authorization: Bearer <key>" "${PUBLIC_BASE}proxies?protocol=socks5&limit=20&format=txt"
-
-` +
-    `GET  proxies          filters: protocol, anonymity, country, max_latency, max_https_latency, checked_within,
-` +
-    `                      trusted=1, connect=1, limit, sort=latency|checked|uptime|score, format=json|txt, scheme
-` +
-    `GET  proxies/random   one working proxy, same filters
-` +
-    `GET  stats            counts
-` +
-    `POST reports          {"proxy": "socks5://1.2.3.4:1080", "reason": "worked|dead|intercepts"}`;
-}
-
 // --- Settings ------------------------------------------------------------------------
 const GROUPS = [
   ["Schedule", [["scraping_enabled", "Scraping"], ["testing_enabled", "Testing"], ["scrape_interval_min", "Scrape interval", "min"],
@@ -616,7 +556,7 @@ $("save-settings").onclick = () => act(async () => {
 }, out => out.saved ? `Saved ${out.saved} settings` : "Nothing changed");
 
 // --- Views ---------------------------------------------------------------------------
-const VIEWS = {dashboard: loadDashboard, sources: loadSources, proxies: loadProxies, api: loadApi, settings: loadSettings};
+const VIEWS = {dashboard: loadDashboard, sources: loadSources, proxies: loadProxies, settings: loadSettings};
 let view = "dashboard";
 function show() {
   const name = location.hash.replace(/^#\/?/, "") || "dashboard";

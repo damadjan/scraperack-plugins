@@ -177,9 +177,7 @@ class ServiceTest(unittest.TestCase):
         self.assertEqual(self.call("POST", "/api/sources/disable", {"ids": ids[:1]})[1], {"changed": 1})
         self.assertEqual(len(store.enabled_sources()), 1)
         self.assertEqual(self.call("PUT", "/api/settings", {"scrape_parallel": 3})[1], {"saved": 1})
-        self.assertEqual(self.call("POST", "/api/run", {"kind": "scrape"})[0], 202)
-        overview = self.call("GET", "/api/overview")[1]
-        self.assertEqual(overview["scheduler"]["pending_commands"], ["scrape"])
+        self.assertIn("stats", self.call("GET", "/api/overview")[1])
         with self.assertRaises(service.ApiError):
             self.call("GET", "/api/nothing")
 

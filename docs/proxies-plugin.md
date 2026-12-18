@@ -26,19 +26,17 @@ On first start the plugin builds a package disk (curl-cffi, aiohttp, aiohttp-soc
 image chosen in **Settings** (default `python-generic-v2`; any image with `/usr/bin/python3`
 and its `venv` module): a short-lived `proxies-builder` microVM pip-installs them into a
 virtualenv and the controller turns it into a disk. Then it creates two pools,
-`proxies-scraper` and `proxies-tester`. The dashboard's top right shows when they are ready.
+`proxies-scraper` and `proxies-tester`. The activity log says when pool setup fails.
 
 ## The plugin's page
 
 - **Dashboard:** alive, untested and dead counts, alive proxies by protocol and anonymity,
-  the last scrape and test round, the tester's rate, and the activity log. **Scrape now** and
-  **Test now** start a run within a few seconds.
+  the last scrape and test round, the tester's rate, and the activity log.
 - **Sources:** add, search, enable, disable and delete sources. Each one shows what its last
   scrape found, how many of its proxies were tested and worked (yield), and why it was
   disabled. **Disable failing/empty** turns off every source whose last scrape failed or
   found nothing.
 - **Proxies:** working proxies with filters, exported as `ip:port` or `protocol://ip:port`.
-- **API:** how programs call it.
 - **Settings:** schedule, scraper and tester sizes, source scoring, rate limiting, retention,
   judge URLs, and the pools' image and machine sizes.
 
@@ -86,7 +84,7 @@ Reports take `proxy` as `scheme://host:port` or `host:port` and one `reason`:
 
 An unknown proxy answers 404.
 
-The page's own endpoints (`overview`, `sources`, `browse`, `settings`, `run`) are under the
+The page's own endpoints (`overview`, `sources`, `browse`, `settings`) are under the
 same `/plugins/proxies/api/` and need the same key on port 7070. The page itself reaches them
 through the Scraperack GUI without one. Other plugins call the API through their core socket,
 which needs no key.
